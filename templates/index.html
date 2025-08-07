@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análisis de Pruebas No Paramétricas</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="static/img/logo.png">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Enlazar archivo CSS externo -->
+    <link rel="stylesheet" href="static/styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-chart-line me-2"></i>
+                Análisis No Paramétrico
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fas fa-home me-1"></i>Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#helpModal"><i class="fas fa-info-circle me-1"></i>Ayuda</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="mb-0">
+                            <i class="fas fa-calculator me-2"></i>
+                            Análisis y Aplicación de Pruebas No Paramétricas
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <!-- Tabs de navegación -->
+                        <ul class="nav nav-tabs" id="testTabs" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="wilcoxon-tab" data-bs-toggle="tab" data-bs-target="#wilcoxon" type="button" role="tab">
+                                    <i class="fas fa-exchange-alt me-1"></i>Wilcoxon
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="mann-whitney-tab" data-bs-toggle="tab" data-bs-target="#mann-whitney" type="button" role="tab">
+                                    <i class="fas fa-users me-1"></i>Mann-Whitney
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="kruskal-wallis-tab" data-bs-toggle="tab" data-bs-target="#kruskal-wallis" type="button" role="tab">
+                                    <i class="fas fa-chart-bar me-1"></i>Kruskal-Wallis
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="friedman-tab" data-bs-toggle="tab" data-bs-target="#friedman" type="button" role="tab">
+                                    <i class="fas fa-chart-line me-1"></i>Friedman
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="chi-square-tab" data-bs-toggle="tab" data-bs-target="#chi-square" type="button" role="tab">
+                                    <i class="fas fa-table me-1"></i>Chi-Cuadrado
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="kolmogorov-smirnov-tab" data-bs-toggle="tab" data-bs-target="#kolmogorov-smirnov" type="button" role="tab">
+                                    <i class="fas fa-chart-area me-1"></i>Kolmogorov-Smirnov
+                                </button>
+                            </li>
+                        </ul>
+
+                        <!-- Contenido de los tabs -->
+                        <div class="tab-content mt-3" id="testTabsContent">
+                            <!-- Wilcoxon -->
+                            <div class="tab-pane fade show active" id="wilcoxon" role="tabpanel">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="sample-input">
+                                            <h5><i class="fas fa-list me-2"></i>Muestra 1 (Datos pareados)</h5>
+                                            <textarea class="form-control" id="wilcoxon-sample1" rows="5" placeholder="Ingrese los valores separados por comas o espacios...&#10;Ejemplo: 1, 2, 3, 4, 5"></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="sample-input">
+                                            <h5><i class="fas fa-list me-2"></i>Muestra 2 (Datos pareados)</h5>
+                                            <textarea class="form-control" id="wilcoxon-sample2" rows="5" placeholder="Ingrese los valores separados por comas o espacios...&#10;Ejemplo: 2, 3, 4, 5, 6"></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="sample-input">
+                                            <label for="significance">Nivel de significancia (por ejemplo 0.05):</label><br>
+                                            <input type="number" step="0.01" id="significance" value="0.05"><br><br>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="text-center mt-3">
+                                    <button class="btn btn-primary" onclick="runWilcoxonTest()">
+                                        <i class="fas fa-play me-2"></i>Ejecutar Prueba de Wilcoxon
+                                    </button>
+                                </div>
+                                <div id="wilcoxon-results"></div>
+                            </div>
+
+                            <!-- Mann-Whitney -->
+                            <div class="tab-pane fade" id="mann-whitney" role="tabpanel">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="sample-input">
+                                            <h5><i class="fas fa-list me-2"></i>Grupo 1</h5>
+                                            <textarea class="form-control" id="mann-whitney-group1" rows="5" placeholder="Ingrese los valores separados por comas o espacios..."></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="sample-input">
+                                            <h5><i class="fas fa-list me-2"></i>Grupo 2</h5>
+                                            <textarea class="form-control" id="mann-whitney-group2" rows="5" placeholder="Ingrese los valores separados por comas o espacios..."></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="sample-input">
+                                            <label for="significance">Nivel de significancia (por ejemplo 0.05):</label><br>
+                                            <input type="number" step="0.01" id="significance" value="0.05"><br><br>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="text-center mt-3">
+                                    <button class="btn btn-primary" onclick="runMannWhitneyTest()">
+                                        <i class="fas fa-play me-2"></i>Ejecutar Prueba de Mann-Whitney
+                                    </button>
+                                </div>
+                                <div id="mann-whitney-results"></div>
+                            </div>
+
+                            <!-- Kruskal-Wallis -->
+                            <div class="tab-pane fade" id="kruskal-wallis" role="tabpanel">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="sample-input">
+                                            <h5><i class="fas fa-list me-2"></i>Grupo 1</h5>
+                                            <textarea class="form-control" id="kruskal-group1" rows="5" placeholder="Ingrese los valores..."></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="sample-input">
+                                            <h5><i class="fas fa-list me-2"></i>Grupo 2</h5>
+                                            <textarea class="form-control" id="kruskal-group2" rows="5" placeholder="Ingrese los valores..."></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="sample-input">
+                                            <h5><i class="fas fa-list me-2"></i>Grupo 3</h5>
+                                            <textarea class="form-control" id="kruskal-group3" rows="5" placeholder="Ingrese los valores..."></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row mt-3">
+                                    <div class="col-md-6">
+                                        <div class="sample-input">
+                                            <label for="kruskal-significance">Nivel de significancia (por ejemplo 0.05):</label><br>
+                                            <input type="number" step="0.01" id="kruskal-significance" value="0.05"><br><br>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="text-center mt-3">
+                                    <button class="btn btn-primary" onclick="runKruskalWallisTest()">
+                                        <i class="fas fa-play me-2"></i>Ejecutar Prueba de Kruskal-Wallis
+                                    </button>
+                                </div>
+                                <div id="kruskal-wallis-results"></div>
+                            </div>
+
+                            <!-- Friedman -->
+                            <div class="tab-pane fade" id="friedman" role="tabpanel">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="sample-input">
+                                            <h5><i class="fas fa-list me-2"></i>Grupo 1</h5>
+                                            <textarea class="form-control" id="friedman-group1" rows="5" placeholder="Ingrese los valores..."></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="sample-input">
+                                            <h5><i class="fas fa-list me-2"></i>Grupo 2</h5>
+                                            <textarea class="form-control" id="friedman-group2" rows="5" placeholder="Ingrese los valores..."></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="sample-input">
+                                            <h5><i class="fas fa-list me-2"></i>Grupo 3</h5>
+                                            <textarea class="form-control" id="friedman-group3" rows="5" placeholder="Ingrese los valores..."></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row mt-3">
+                                    <div class="col-md-6">
+                                        <div class="sample-input">
+                                            <label for="friedman-significance">Nivel de significancia (por ejemplo 0.05):</label><br>
+                                            <input type="number" step="0.01" id="friedman-significance" value="0.05"><br><br>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="text-center mt-3">
+                                    <button class="btn btn-primary" onclick="runFriedmanTest()">
+                                        <i class="fas fa-play me-2"></i>Ejecutar Prueba de Friedman
+                                    </button>
+                                </div>
+                                <div id="friedman-results"></div>
+                            </div>
+
+                            <!-- Chi-Cuadrado -->
+                            <div class="tab-pane fade" id="chi-square" role="tabpanel">
+                                <div class="sample-input">
+                                    <h5><i class="fas fa-table me-2"></i>Matriz de Contingencia (2x2 o mayor)</h5>
+                                    <p class="text-muted">Ingrese los valores en formato de matriz. Cada fila en una línea, valores separados por comas.</p>
+                                    <textarea class="form-control" id="chi-square-matrix" rows="6" placeholder="Ejemplo para matriz 2x2:&#10;10, 20&#10;15, 25&#10;&#10;O para matriz 3x3:&#10;10, 20, 30&#10;15, 25, 35&#10;20, 30, 40"></textarea>
+                                </div>
+                                <div class="row mt-3">
+                                    <div class="col-md-6">
+                                        <div class="sample-input">
+                                            <label for="chi-square-significance">Nivel de significancia (por ejemplo 0.05):</label><br>
+                                            <input type="number" step="0.01" id="chi-square-significance" value="0.05"><br><br>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="text-center mt-3">
+                                    <button class="btn btn-primary" onclick="runChiSquareTest()">
+                                        <i class="fas fa-play me-2"></i>Ejecutar Prueba de Chi-Cuadrado
+                                    </button>
+                                </div>
+                                <div id="chi-square-results"></div>
+                            </div>
+
+                            <!-- Kolmogorov-Smirnov -->
+                            <div class="tab-pane fade" id="kolmogorov-smirnov" role="tabpanel">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="sample-input">
+                                            <h5><i class="fas fa-list me-2"></i>Muestra 1</h5>
+                                            <textarea class="form-control" id="ks-sample1" rows="5" placeholder="Ingrese los valores separados por comas o espacios..."></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="sample-input">
+                                            <h5><i class="fas fa-list me-2"></i>Muestra 2</h5>
+                                            <textarea class="form-control" id="ks-sample2" rows="5" placeholder="Ingrese los valores separados por comas o espacios..."></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row mt-3">
+                                    <div class="col-md-6">
+                                        <div class="sample-input">
+                                            <label for="ks-significance">Nivel de significancia (por ejemplo 0.05):</label><br>
+                                            <input type="number" step="0.01" id="ks-significance" value="0.05"><br><br>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="text-center mt-3">
+                                    <button class="btn btn-primary" onclick="runKolmogorovSmirnovTest()">
+                                        <i class="fas fa-play me-2"></i>Ejecutar Prueba de Kolmogorov-Smirnov
+                                    </button>
+                                </div>
+                                <div id="kolmogorov-smirnov-results"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Ayuda -->
+    <div class="modal fade" id="helpModal" tabindex="-1" aria-labelledby="helpModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header" style="background: linear-gradient(45deg, var(--primary-color), var(--secondary-color)); color: white;">
+                    <h5 class="modal-title" id="helpModalLabel">
+                        <i class="fas fa-question-circle me-2"></i>
+                        Guía de Uso - Ejemplos de Pruebas No Paramétricas
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="accordion" id="helpAccordion">
+                        <!-- Wilcoxon -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="wilcoxonHelp">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseWilcoxon" aria-expanded="true" aria-controls="collapseWilcoxon">
+                                    <i class="fas fa-exchange-alt me-2"></i>
+                                    <strong>Prueba de Wilcoxon</strong>
+                                </button>
+                            </h2>
+                            <div id="collapseWilcoxon" class="accordion-collapse collapse show" aria-labelledby="wilcoxonHelp" data-bs-parent="#helpAccordion">
+                                <div class="accordion-body">
+                                    <p><strong>Descripción:</strong> Compara dos muestras relacionadas (datos pareados).</p>
+                                    <p><strong>Ejemplo:</strong> Efectividad de un tratamiento antes y después.</p>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <h6>Antes del tratamiento:</h6>
+                                            <code>65, 70, 68, 72, 69, 71, 67, 73, 70, 68</code>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <h6>Después del tratamiento:</h6>
+                                            <code>72, 75, 73, 78, 74, 76, 71, 79, 75, 73</code>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mann-Whitney -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="mannWhitneyHelp">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseMannWhitney" aria-expanded="false" aria-controls="collapseMannWhitney">
+                                    <i class="fas fa-users me-2"></i>
+                                    <strong>Prueba de Mann-Whitney U</strong>
+                                </button>
+                            </h2>
+                            <div id="collapseMannWhitney" class="accordion-collapse collapse" aria-labelledby="mannWhitneyHelp" data-bs-parent="#helpAccordion">
+                                <div class="accordion-body">
+                                    <p><strong>Descripción:</strong> Compara dos grupos independientes.</p>
+                                    <p><strong>Ejemplo:</strong> Comparación de rendimiento entre dos métodos de enseñanza.</p>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <h6>Método A:</h6>
+                                            <code>85, 78, 92, 88, 76, 90, 82, 87, 79, 91</code>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <h6>Método B:</h6>
+                                            <code>72, 68, 75, 70, 65, 78, 71, 69, 73, 76</code>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Kruskal-Wallis -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="kruskalWallisHelp">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseKruskalWallis" aria-expanded="false" aria-controls="collapseKruskalWallis">
+                                    <i class="fas fa-chart-bar me-2"></i>
+                                    <strong>Prueba de Kruskal-Wallis</strong>
+                                </button>
+                            </h2>
+                            <div id="collapseKruskalWallis" class="accordion-collapse collapse" aria-labelledby="kruskalWallisHelp" data-bs-parent="#helpAccordion">
+                                <div class="accordion-body">
+                                    <p><strong>Descripción:</strong> Compara tres o más grupos independientes.</p>
+                                    <p><strong>Ejemplo:</strong> Comparación de rendimiento entre tres departamentos.</p>
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <h6>Departamento A:</h6>
+                                            <code>85, 78, 92, 88, 76</code>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <h6>Departamento B:</h6>
+                                            <code>72, 68, 75, 70, 65</code>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <h6>Departamento C:</h6>
+                                            <code>90, 85, 88, 92, 87</code>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Friedman -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="friedmanHelp">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFriedman" aria-expanded="false" aria-controls="collapseFriedman">
+                                    <i class="fas fa-chart-line me-2"></i>
+                                    <strong>Prueba de Friedman</strong>
+                                </button>
+                            </h2>
+                            <div id="collapseFriedman" class="accordion-collapse collapse" aria-labelledby="friedmanHelp" data-bs-parent="#helpAccordion">
+                                <div class="accordion-body">
+                                    <p><strong>Descripción:</strong> Compara tres o más mediciones relacionadas.</p>
+                                    <p><strong>Ejemplo:</strong> Evaluación de satisfacción en tres momentos del día.</p>
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <h6>Mañana:</h6>
+                                            <code>7, 8, 6, 9, 7, 8, 6, 9, 7, 8</code>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <h6>Tarde:</h6>
+                                            <code>6, 7, 5, 8, 6, 7, 5, 8, 6, 7</code>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <h6>Noche:</h6>
+                                            <code>8, 9, 7, 10, 8, 9, 7, 10, 8, 9</code>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Chi-Cuadrado -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="chiSquareHelp">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseChiSquare" aria-expanded="false" aria-controls="collapseChiSquare">
+                                    <i class="fas fa-table me-2"></i>
+                                    <strong>Prueba de Chi-Cuadrado</strong>
+                                </button>
+                            </h2>
+                            <div id="collapseChiSquare" class="accordion-collapse collapse" aria-labelledby="chiSquareHelp" data-bs-parent="#helpAccordion">
+                                <div class="accordion-body">
+                                    <p><strong>Descripción:</strong> Analiza la independencia entre variables categóricas.</p>
+                                    <p><strong>Ejemplo:</strong> Relación entre género y preferencia de producto.</p>
+                                    <div class="example-matrix">
+                                        <h6>Matriz 2x2:</h6>
+                                        <code>25, 15<br>10, 20</code>
+                                        <p class="text-muted mt-2">Formato: Cada fila en una línea, valores separados por comas</p>
+                                    </div>
+                                    <div class="example-matrix mt-3">
+                                        <h6>Matriz 3x3:</h6>
+                                        <code>30, 20, 10<br>15, 25, 15<br>10, 15, 25</code>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Kolmogorov-Smirnov -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="kolmogorovSmirnovHelp">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseKolmogorovSmirnov" aria-expanded="false" aria-controls="collapseKolmogorovSmirnov">
+                                    <i class="fas fa-chart-area me-2"></i>
+                                    <strong>Prueba de Kolmogorov-Smirnov</strong>
+                                </button>
+                            </h2>
+                            <div id="collapseKolmogorovSmirnov" class="accordion-collapse collapse" aria-labelledby="kolmogorovSmirnovHelp" data-bs-parent="#helpAccordion">
+                                <div class="accordion-body">
+                                    <p><strong>Descripción:</strong> Compara las distribuciones de dos muestras independientes.</p>
+                                    <p><strong>Ejemplo:</strong> Comparación de distribución de edades entre dos ciudades.</p>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <h6>Ciudad A:</h6>
+                                            <code>25, 30, 35, 28, 32, 27, 33, 29, 31, 34</code>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <h6>Ciudad B:</h6>
+                                            <code>22, 28, 33, 25, 30, 24, 32, 26, 29, 31</code>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info mt-4">
+                        <h6><i class="fas fa-lightbulb me-2"></i>Consejos de Uso:</h6>
+                        <ul class="mb-0">
+                            <li>Los datos deben estar separados por comas o espacios</li>
+                            <li>Para la prueba de Chi-Cuadrado, cada fila debe tener la misma cantidad de valores</li>
+                            <li>Para Friedman, todos los grupos deben tener la misma cantidad de observaciones</li>
+                            <li>Los valores deben ser numéricos</li>
+                            <li>Se recomienda al menos 5 observaciones por grupo</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="button" class="btn btn-primary" onclick="copyExamples()">
+                        <i class="fas fa-copy me-2"></i>Copiar Ejemplos
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer mt-5 py-4" style="background: linear-gradient(45deg, var(--primary-color), var(--secondary-color)); color: white;">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5><i class="fas fa-chart-line me-2"></i>Análisis No Paramétrico</h5>
+                    <p class="mb-0">Herramienta educativa para el análisis estadístico no paramétrico</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <h6>Síguenos en redes sociales</h6>
+                    <div class="social-links">
+                        <a href="#" class="btn btn-outline-light btn-sm me-2" title="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="btn btn-outline-light btn-sm me-2" title="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="btn btn-outline-light btn-sm me-2" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="btn btn-outline-light btn-sm me-2" title="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="btn btn-outline-light btn-sm me-2" title="YouTube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" class="btn btn-outline-light btn-sm" title="GitHub">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-3" style="border-color: rgba(255,255,255,0.3);">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2025 TyCodEv. Todos los derechos reservados.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">
+                        <i class="fas fa-code me-1"></i>
+                        Desarrollado por <strong>TyCodEv</strong>
+                        <i class="fas fa-heart ms-2" style="color: #ff6b6b;"></i>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="static/script.js"></script>
+</body>
+</html> 
